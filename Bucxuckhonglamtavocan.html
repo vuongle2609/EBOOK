@@ -37,8 +37,8 @@
       </ul>
     </nav>
 
-    <!-- Vùng nội dung flex -->
-    <div class="content" data-nav-order="Loimodau.html,Thaycholoigioithieutacgia.html,Chuong1.html,Chuong2.html,Chuong3.html,Chuong4.html">
+  <!-- Vùng nội dung flex -->
+    <div class="content" data-nav-order="Loimodau.html,Thaycholoigioithieutacgia.html,Chuong1.html,Chuong2.html,Chuong3.html,Chuong4.html,Chuong5.html">
       <button type="button" class="nav-button nav-button--prev" data-nav="prev" aria-label="Chương trước">&#8249;</button>
       <iframe name="contentFrame" src="Loimodau.html"></iframe>
       <button type="button" class="nav-button nav-button--next" data-nav="next" aria-label="Chương tiếp">&#8250;</button>
@@ -46,6 +46,25 @@
   </div>
   <!-- Nút mở sidebar nằm sau .app để sibling selector hoạt động -->
   <div class="expand-btn" id="expand">☰</div>
+
+  <button type="button" class="settings-btn" id="settingsToggle" aria-haspopup="dialog" aria-controls="settingsModal" aria-label="Cài đặt hiển thị">⚙</button>
+
+  <div class="modal-backdrop" id="settingsBackdrop" hidden></div>
+  <div class="settings-modal" id="settingsModal" role="dialog" aria-modal="true" aria-labelledby="settingsTitle" hidden>
+    <header class="settings-modal__header">
+      <h2 id="settingsTitle">Cài đặt hiển thị</h2>
+      <button type="button" class="settings-modal__close" id="settingsClose" aria-label="Đóng cài đặt">&times;</button>
+    </header>
+    <div class="settings-modal__body">
+      <label class="settings-modal__label" for="fontSizeInput">Cỡ chữ trang hiện tại</label>
+      <input type="range" id="fontSizeInput" min="14" max="26" step="1" value="18" aria-describedby="fontSizeValue">
+      <div class="settings-modal__value" id="fontSizeValue" aria-live="polite">18px</div>
+      <p class="settings-modal__hint">Tùy chỉnh cỡ chữ được lưu riêng cho từng chương.</p>
+    </div>
+    <footer class="settings-modal__footer">
+      <button type="button" class="settings-modal__reset" id="settingsReset">Khôi phục mặc định</button>
+    </footer>
+  </div>
 
   <script src="script.js"></script>
 </body>

@@ -78,11 +78,11 @@ body {
   user-select: none;
 }
 
-/* Nút mở khi sidebar đóng */
-.expand-btn {
+/* Nút mở khi sidebar đóng và nút cài đặt */
+.expand-btn,
+.settings-btn {
   position: fixed;
   top: 10px;
-  left: 10px;
   background: var(--side);
   color: #fff;
   padding: 6px 10px;
@@ -90,12 +90,38 @@ body {
   cursor: pointer;
   font-size: 18px;
   user-select: none;
-  z-index: 2000; /* đảm bảo nổi trên cùng */
+  z-index: 2000;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
-/* Ẩn mặc định, chỉ hiện khi sidebar đóng */
+
+.expand-btn:hover,
+.expand-btn:focus-visible,
+.settings-btn:hover,
+.settings-btn:focus-visible {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.4);
+}
+
 .expand-btn {
+  left: 10px;
   display: none;
 }
+
+.settings-btn {
+  right: 10px;
+  font-size: 20px;
+}
+
+.settings-btn:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+
 .app.collapsed ~ .expand-btn {
   display: block;
 }
@@ -185,4 +211,111 @@ iframe {
   :root {
     --sidebar-w: 320px;
   }
+}
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  z-index: 2100;
+}
+
+.modal-backdrop[hidden] {
+  display: none;
+}
+
+.settings-modal {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: min(90vw, 360px);
+  background: #fff;
+  color: #2b1a08;
+  border-radius: 14px;
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.35);
+  z-index: 2200;
+  display: flex;
+  flex-direction: column;
+  padding: 20px 24px;
+  gap: 16px;
+}
+
+.settings-modal[hidden] {
+  display: none;
+}
+
+.settings-modal__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.settings-modal__header h2 {
+  margin: 0;
+  font-size: 20px;
+}
+
+.settings-modal__close {
+  background: transparent;
+  border: none;
+  color: var(--side);
+  font-size: 22px;
+  cursor: pointer;
+  padding: 4px;
+  line-height: 1;
+  border-radius: 6px;
+}
+
+.settings-modal__close:hover,
+.settings-modal__close:focus-visible {
+  background: rgba(0, 0, 0, 0.08);
+}
+
+.settings-modal__body {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.settings-modal__label {
+  font-weight: 600;
+}
+
+#fontSizeInput {
+  width: 100%;
+}
+
+.settings-modal__value {
+  font-size: 16px;
+  font-weight: 600;
+  text-align: right;
+}
+
+.settings-modal__hint {
+  margin: 0;
+  font-size: 13px;
+  color: rgba(0, 0, 0, 0.6);
+}
+
+.settings-modal__footer {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.settings-modal__reset {
+  background: transparent;
+  border: 1px solid var(--side);
+  color: var(--side);
+  padding: 6px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.settings-modal__reset:hover,
+.settings-modal__reset:focus-visible {
+  background: var(--side);
+  color: #fff;
 }

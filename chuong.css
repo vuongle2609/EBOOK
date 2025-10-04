@@ -1,16 +1,28 @@
-p {
+:root {
+  --ebook-font-size: 18px;
+}
+
+body {
   font-family: system-ui, Segoe UI, Roboto, Helvetica, Arial;
-  font-size: 18px;
+  font-size: var(--ebook-font-size, 18px);
+  line-height: 1.6;
+  margin: 0;
+}
+
+p {
+  font-family: inherit;
+  font-size: inherit;
   text-align: justify;
   text-indent: 22px;
   margin: 10px 15px 10px 15px;
 }
 h1 {
-  font-family: system-ui, Segoe UI, Roboto, Helvetica, Arial;
+  font-family: inherit;
   text-transform: uppercase;
-  font-size: 30px;
+  font-size: calc(var(--ebook-font-size, 18px) * 1.67);
   text-align: center;
-  font: bold;
+  font-weight: bold;
+  margin: 20px 0;
 }
 .wordart {
         font-family: "Calibri"; 
@@ -28,8 +40,8 @@ h1 {
 padding: 15px;
 }
 h2 {
-  font-family: system-ui, Segoe UI, Roboto, Helvetica, Arial;
-  font-size: 24px;
+  font-family: inherit;
+  font-size: calc(var(--ebook-font-size, 18px) * 1.33);
   text-align: justify;
   text-indent: 22px;
 }
@@ -41,22 +53,22 @@ h2 {
   margin: 22px;
 }
 h3 {
-  font-family: system-ui, Segoe UI, Roboto, Helvetica, Arial;
-  font-size: 24px;
+  font-family: inherit;
+  font-size: calc(var(--ebook-font-size, 18px) * 1.33);
   text-align: justify;
   text-indent: 22px;
   font-style: oblique;
 }
 h4 {
-  font-family: system-ui, Segoe UI, Roboto, Helvetica, Arial;
-  font-size: 22px;
+  font-family: inherit;
+  font-size: calc(var(--ebook-font-size, 18px) * 1.22);
   text-align: justify;
   text-indent: 22px;
   font-style: oblique;
 }
 a {
-  font-family: system-ui, Segoe UI, Roboto, Helvetica, Arial;
-  font-size: 17px;
+  font-family: inherit;
+  font-size: calc(var(--ebook-font-size, 18px) * 0.94);
   text-align: justify;
   font-style: none;
 }
@@ -68,8 +80,8 @@ table {
 table,
 th,
 td {
-  font-size: 18px;
-  font-family: system-ui, Segoe UI, Roboto, Helvetica, Arial;
+  font-size: var(--ebook-font-size, 18px);
+  font-family: inherit;
   border: 1px solid;
   border-collapse: collapse;
   width: 80%;
