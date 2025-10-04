@@ -12,6 +12,12 @@ body {
   margin: 0;
 }
 
+.ebook-highlight {
+  background: #fff59d;
+  border-radius: 3px;
+  padding: 0 2px;
+}
+
 p {
   font-family: inherit;
   font-size: inherit;
