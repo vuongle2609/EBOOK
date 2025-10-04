@@ -28,35 +28,57 @@
     return Math.min(MAX_SIZE, Math.max(MIN_SIZE, numeric));
   };
 
-  const key = 'ebook-font-size';
-  let appliedSize = null;
+  const SIZE_KEY = 'ebook-font-size';
+  const FAMILY_KEY = 'ebook-font-family';
+  const FONT_FAMILY_OPTIONS = {
+    system: 'system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif',
+    times: '"Times New Roman", Times, serif',
+    roboto: '"Roboto", system-ui, -apple-system, "Segoe UI", "Helvetica Neue", Helvetica, Arial, sans-serif',
+    montserrat: '"Montserrat", system-ui, -apple-system, "Segoe UI", "Helvetica Neue", Helvetica, Arial, sans-serif'
+  };
+  const FONT_FAMILY_DEFAULT_KEY = 'system';
 
-  const apply = (size) => {
+  const normalizeFamilyKey = (key) => (key && FONT_FAMILY_OPTIONS[key]) ? key : FONT_FAMILY_DEFAULT_KEY;
+
+  let appliedSize = null;
+  let appliedFamilyKey = null;
+
+  const apply = (size, familyKey) => {
     const pixels = `${size}px`;
+    const family = FONT_FAMILY_OPTIONS[normalizeFamilyKey(familyKey)];
     if (document.documentElement) {
       document.documentElement.style.setProperty('--ebook-font-size', pixels);
+      document.documentElement.style.setProperty('--ebook-font-family', family);
       document.documentElement.style.fontSize = pixels;
+      document.documentElement.style.fontFamily = family;
     }
     if (document.body) {
       document.body.style.fontSize = pixels;
+      document.body.style.fontFamily = family;
     }
     appliedSize = size;
-    console.info('[ebook-fontsize] Applied size', { key, size: pixels });
+    appliedFamilyKey = normalizeFamilyKey(familyKey);
+    console.info('[ebook-fontsize] Applied settings', { size: pixels, familyKey: appliedFamilyKey, family });
   };
 
   const sync = () => {
-    const stored = storage.getItem(key);
-    const nextSize = stored === null ? DEFAULT_SIZE : clamp(stored);
-    if (nextSize !== appliedSize) {
-      apply(nextSize);
+    const storedSize = storage.getItem(SIZE_KEY);
+    const nextSize = storedSize === null ? DEFAULT_SIZE : clamp(storedSize);
+    const storedFamily = storage.getItem(FAMILY_KEY);
+    const nextFamilyKey = normalizeFamilyKey(storedFamily);
+    if (nextSize !== appliedSize || nextFamilyKey !== appliedFamilyKey) {
+      apply(nextSize, nextFamilyKey);
     } else {
-      console.debug('[ebook-fontsize] Size unchanged', { key, size: `${nextSize}px` });
+      console.debug('[ebook-fontsize] Settings unchanged', {
+        size: `${nextSize}px`,
+        familyKey: nextFamilyKey
+      });
     }
   };
 
   document.addEventListener('DOMContentLoaded', sync, { once: true });
   window.addEventListener('storage', (event) => {
-    if (event.key === key) {
+    if (event.key === SIZE_KEY || event.key === FAMILY_KEY) {
       sync();
     }
   });

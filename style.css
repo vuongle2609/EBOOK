@@ -287,6 +287,22 @@ iframe {
   width: 100%;
 }
 
+.settings-modal__select {
+  width: 100%;
+  padding: 6px 10px;
+  border-radius: 6px;
+  border: 1px solid rgba(0, 0, 0, 0.25);
+  font-size: 15px;
+  font-family: inherit;
+  background: #fff;
+  color: inherit;
+}
+
+.settings-modal__select:focus-visible {
+  outline: 2px solid var(--side);
+  outline-offset: 2px;
+}
+
 .settings-modal__value {
   font-size: 16px;
   font-weight: 600;

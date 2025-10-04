@@ -14,10 +14,20 @@ document.addEventListener('DOMContentLoaded', () => {
   const settingsReset = document.getElementById('settingsReset');
   const fontSizeInput = document.getElementById('fontSizeInput');
   const fontSizeValue = document.getElementById('fontSizeValue');
+  const fontFamilySelect = document.getElementById('fontFamilySelect');
 
   const FONT_SIZE_DEFAULT = fontSizeInput ? Number.parseInt(fontSizeInput.getAttribute('value') || '18', 10) : 18;
   const FONT_SIZE_MIN = fontSizeInput ? Number.parseInt(fontSizeInput.getAttribute('min') || '14', 10) : 14;
   const FONT_SIZE_MAX = fontSizeInput ? Number.parseInt(fontSizeInput.getAttribute('max') || '26', 10) : 26;
+
+  const FONT_FAMILY_OPTIONS = {
+    system: 'system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif',
+    times: '"Times New Roman", Times, serif',
+    roboto: '"Roboto", system-ui, -apple-system, "Segoe UI", "Helvetica Neue", Helvetica, Arial, sans-serif',
+    montserrat: '"Montserrat", system-ui, -apple-system, "Segoe UI", "Helvetica Neue", Helvetica, Arial, sans-serif'
+  };
+  const FONT_FAMILY_DEFAULT_KEY = 'system';
+  const FONT_FAMILY_DEFAULT = FONT_FAMILY_OPTIONS[FONT_FAMILY_DEFAULT_KEY];
 
   let lastFocusedElement = null;
 
@@ -100,13 +110,16 @@ document.addEventListener('DOMContentLoaded', () => {
     return Math.min(FONT_SIZE_MAX, Math.max(FONT_SIZE_MIN, numeric));
   };
 
-  const storageKeyForPage = () => 'ebook-font-size';
+  const storageKeyForFontSize = () => 'ebook-font-size';
+  const storageKeyForFontFamily = () => 'ebook-font-family';
+
+  const normalizeFontFamilyKey = (key) => (key && FONT_FAMILY_OPTIONS[key]) ? key : FONT_FAMILY_DEFAULT_KEY;
 
   const loadFontSize = () => {
     if (!storage) {
       return FONT_SIZE_DEFAULT;
     }
-    const stored = storage.getItem(storageKeyForPage());
+    const stored = storage.getItem(storageKeyForFontSize());
     if (stored === null) {
       return FONT_SIZE_DEFAULT;
     }
@@ -117,14 +130,37 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!storage) {
       return;
     }
-    storage.setItem(storageKeyForPage(), String(clampFontSize(size)));
+    storage.setItem(storageKeyForFontSize(), String(clampFontSize(size)));
   };
 
   const clearFontSize = () => {
     if (!storage) {
       return;
     }
-    storage.removeItem(storageKeyForPage());
+    storage.removeItem(storageKeyForFontSize());
+  };
+
+  const loadFontFamilyKey = () => {
+    if (!storage) {
+      return FONT_FAMILY_DEFAULT_KEY;
+    }
+    const stored = storage.getItem(storageKeyForFontFamily());
+    return normalizeFontFamilyKey(stored);
+  };
+
+  const saveFontFamily = (key) => {
+    if (!storage) {
+      return;
+    }
+    const normalized = normalizeFontFamilyKey(key);
+    storage.setItem(storageKeyForFontFamily(), normalized);
+  };
+
+  const clearFontFamily = () => {
+    if (!storage) {
+      return;
+    }
+    storage.removeItem(storageKeyForFontFamily());
   };
 
   const syncFontControls = (page) => {
@@ -138,9 +174,15 @@ document.addEventListener('DOMContentLoaded', () => {
     if (fontSizeValue) {
       fontSizeValue.textContent = `${size}px`;
     }
+    if (fontFamilySelect) {
+      const familyKey = loadFontFamilyKey();
+      if (fontFamilySelect.value !== familyKey) {
+        fontFamilySelect.value = familyKey;
+      }
+    }
   };
 
-  const applyFontSizeToFrame = (page, explicitSize) => {
+  const applyFontSettingsToFrame = (explicitSize, explicitFamilyKey) => {
     if (!contentFrame) {
       return;
     }
@@ -150,15 +192,23 @@ document.addEventListener('DOMContentLoaded', () => {
     }
     const size = clampFontSize(explicitSize ?? loadFontSize());
     const pixels = `${size}px`;
+    const familyKey = normalizeFontFamilyKey(explicitFamilyKey ?? loadFontFamilyKey());
+    const familyValue = FONT_FAMILY_OPTIONS[familyKey] || FONT_FAMILY_DEFAULT;
     if (doc.documentElement) {
       doc.documentElement.style.setProperty('--ebook-font-size', pixels);
+      doc.documentElement.style.setProperty('--ebook-font-family', familyValue);
       doc.documentElement.style.fontSize = pixels;
+      doc.documentElement.style.fontFamily = familyValue;
     }
     if (doc.body) {
       doc.body.style.fontSize = pixels;
+      doc.body.style.fontFamily = familyValue;
     }
     if (fontSizeValue) {
       fontSizeValue.textContent = pixels;
+    }
+    if (fontFamilySelect && fontFamilySelect.value !== familyKey) {
+      fontFamilySelect.value = familyKey;
     }
   };
 
@@ -266,21 +316,35 @@ document.addEventListener('DOMContentLoaded', () => {
         fontSizeValue.textContent = `${size}px`;
       }
       saveFontSize(size);
-      applyFontSizeToFrame(currentPage, size);
+      applyFontSettingsToFrame(size);
+    });
+  }
+
+  if (fontFamilySelect) {
+    fontFamilySelect.addEventListener('change', () => {
+      const selectedKey = normalizeFontFamilyKey(fontFamilySelect.value);
+      fontFamilySelect.value = selectedKey;
+      saveFontFamily(selectedKey);
+      applyFontSettingsToFrame(undefined, selectedKey);
     });
   }
 
   if (settingsReset) {
     settingsReset.addEventListener('click', () => {
       clearFontSize();
+      clearFontFamily();
       const size = clampFontSize(loadFontSize());
+      const familyKey = loadFontFamilyKey();
       if (fontSizeInput) {
         fontSizeInput.value = String(size);
       }
       if (fontSizeValue) {
         fontSizeValue.textContent = `${size}px`;
       }
-      applyFontSizeToFrame(currentPage, size);
+      if (fontFamilySelect) {
+        fontFamilySelect.value = familyKey;
+      }
+      applyFontSettingsToFrame(size, familyKey);
     });
   }
 
@@ -316,11 +380,12 @@ document.addEventListener('DOMContentLoaded', () => {
       setActiveLink(currentPage);
       updateButtons();
       syncFontControls(currentPage);
-      applyFontSizeToFrame(currentPage);
+      applyFontSettingsToFrame();
     });
   }
 
   updateButtons();
   setActiveLink(contentFrame ? contentFrame.getAttribute('src') : '');
   syncFontControls(currentPage);
+  applyFontSettingsToFrame();
 });

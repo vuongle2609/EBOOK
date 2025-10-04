@@ -59,7 +59,14 @@
       <label class="settings-modal__label" for="fontSizeInput">Cỡ chữ trang hiện tại</label>
       <input type="range" id="fontSizeInput" min="14" max="26" step="1" value="18" aria-describedby="fontSizeValue">
       <div class="settings-modal__value" id="fontSizeValue" aria-live="polite">18px</div>
-      <p class="settings-modal__hint">Tùy chỉnh cỡ chữ được lưu riêng cho từng chương.</p>
+      <label class="settings-modal__label" for="fontFamilySelect">Phông chữ</label>
+      <select id="fontFamilySelect" class="settings-modal__select">
+        <option value="system">Mặc định hệ thống</option>
+        <option value="times">Times New Roman</option>
+        <option value="roboto">Roboto</option>
+        <option value="montserrat">Montserrat</option>
+      </select>
+      <p class="settings-modal__hint">Các tùy chỉnh áp dụng cho toàn bộ nội dung sách.</p>
     </div>
     <footer class="settings-modal__footer">
       <button type="button" class="settings-modal__reset" id="settingsReset">Khôi phục mặc định</button>
