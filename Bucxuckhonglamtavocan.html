@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>Sách điện tử</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body style="background-color: #d2bf93">
+  <div class="app" id="app">
+    <!-- Sidebar -->
+    <nav class="sidebar" id="sidebar">
+      <div class="collapse-btn" id="collapse">☰</div>
+      <h2>Mục lục</h2>
+      <ul>
+        <li><a href="./Loimodau.html" target="contentFrame">Lời nói đầu</a></li>
+        <li><a href="./Thaycholoigioithieutacgia.html" target="contentFrame">Thay cho lời giới thiệu tác giả</a></li>
+        <li>
+          <span class="h1">Chương 1: Vẻ đẹp của người đứng một mình</span>
+          <ul class="submenu">
+            <li><a href="./Chuong1.html#marathon" target="contentFrame">Vẻ đẹp người chạy Marathon về chót</a></li>
+            <li><a href="./Chuong1.html#pha-phach" target="contentFrame">Họ phá phách vô phương hướng</a></li>
+            <li><a href="./Chuong1.html#an-uong" target="contentFrame">Chuyện bia, thịt chó và ẩn đến trần</a></li>
+          </ul>
+        </li>
+        <li>
+          <span class="h1">Chương 2: Rồi tất cả sẽ trở thành đồ sơn</span>
+          <ul class="submenu">
+            <li><a href="./Chuong2.html" target="contentFrame">Nội dung chương 2</a></li>
+          </ul>
+        </li>
+        <li>
+          <span class="h1">Chương 3: Tôn thờ sách là mê tín dị đoan</span>
+          <ul class="submenu">
+            <li><a href="./Chuong3.html" target="contentFrame">Nội dung chương 3</a></li>
+          </ul>
+        </li>
+      </ul>
+    </nav>
+
+    <!-- Vùng nội dung flex -->
+    <div class="content">
+      <iframe name="contentFrame" src="Loimodau.html"></iframe>
+    </div>
+  </div>
+  <!-- Nút mở sidebar nằm sau .app để sibling selector hoạt động -->
+  <div class="expand-btn" id="expand">☰</div>
+
+  <script src="script.js"></script>
+</body>
+</html>

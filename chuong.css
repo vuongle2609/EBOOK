@@ -1,0 +1,98 @@
+p {
+  font-family: system-ui, Segoe UI, Roboto, Helvetica, Arial;
+  font-size: 18px;
+  text-align: justify;
+  text-indent: 22px;
+  margin: 10px 15px 10px 15px;
+}
+h1 {
+  font-family: system-ui, Segoe UI, Roboto, Helvetica, Arial;
+  text-transform: uppercase;
+  font-size: 30px;
+  text-align: center;
+  font: bold;
+}
+.wordart {
+        font-family: "Calibri"; 
+    font-size: 3em; 
+    text-align: center;
+    text-shadow:
+        0px 0.05em 0 #2E7D32,
+        0px 0.1em 0 #2E7D32,
+        0px 0.15em 0 #2E7D32,
+        0px 0.2em 0 #2E7D32,;
+    background: linear-gradient(to bottom, #81C784, #4CAF50, #2E7D32);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    position: relative;
+padding: 15px;
+}
+h2 {
+  font-family: system-ui, Segoe UI, Roboto, Helvetica, Arial;
+  font-size: 24px;
+  text-align: justify;
+  text-indent: 22px;
+}
+.shaded-H2 {
+  background: linear-gradient(to right,#ce572f, #2E7D32 );
+  color: white;
+  padding: 15px 0px 15px 0px;
+  orphans: 2;
+  margin: 22px;
+}
+h3 {
+  font-family: system-ui, Segoe UI, Roboto, Helvetica, Arial;
+  font-size: 24px;
+  text-align: justify;
+  text-indent: 22px;
+  font-style: oblique;
+}
+h4 {
+  font-family: system-ui, Segoe UI, Roboto, Helvetica, Arial;
+  font-size: 22px;
+  text-align: justify;
+  text-indent: 22px;
+  font-style: oblique;
+}
+a {
+  font-family: system-ui, Segoe UI, Roboto, Helvetica, Arial;
+  font-size: 17px;
+  text-align: justify;
+  font-style: none;
+}
+table {
+  vertical-align: center;
+  margin-right: auto;
+  margin-left: auto;
+}
+table,
+th,
+td {
+  font-size: 18px;
+  font-family: system-ui, Segoe UI, Roboto, Helvetica, Arial;
+  border: 1px solid;
+  border-collapse: collapse;
+  width: 80%;
+  padding: 15px;
+}
+th {
+  font-weight: bold;
+  text-align: center;
+}
+td {
+  line-height: 125%;
+}
+p.pdropcap:first-letter {
+  text-indent: 2cm;
+  float: left;
+  padding: 4px 8px 0 0;
+  display: block;
+  color: #223770;
+  font: 50px/30px Georgia, Times, Serif;
+}
+div.custom-divider {
+  border: none;
+  border-top: 3px dashed #4b8927;
+  margin: 40px 150px;
+}
+a {text-decoration: none;}

@@ -1,0 +1,130 @@
+body {
+  margin: 25px 20px 25px 20px;
+}
+
+
+:root {
+  --sidebar-w: 400px;
+  --bg: #d6c199;
+  --side: #3d2a0f;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  font-family: system-ui, Segoe UI, Roboto, Helvetica, Arial;
+  background: var(--bg);
+}
+
+.app {
+  width: 100%;
+  display: flex;
+  min-height: 100vh;
+  overflow: hidden;
+}
+
+.sidebar {
+  flex: 0 0 var(--sidebar-w);
+  background: var(--side);
+  color: #fff;
+  padding: 20px;
+  overflow: auto;
+  position: relative;
+}
+
+.app.collapsed .sidebar {
+  display: none;
+}
+
+.sidebar h2 {
+  margin: 8px 0 16px;
+  font-size: 22px;
+}
+.sidebar ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.sidebar li {
+  margin: 10px 0;
+}
+.sidebar a,
+.sidebar .h1 {
+  color: #fff;
+  text-decoration: none;
+  cursor: pointer;
+  display: block;
+}
+.sidebar .submenu {
+  display: none;
+  margin-left: 14px;
+}
+.sidebar .submenu li {
+  font-size: 14px;
+}
+
+/* Nút collapse trong sidebar */
+.collapse-btn {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: #fff3;
+  color: #fff;
+  padding: 4px 8px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 18px;
+  user-select: none;
+}
+
+/* Nút mở khi sidebar đóng */
+.expand-btn {
+  position: fixed;
+  top: 10px;
+  left: 10px;
+  background: var(--side);
+  color: #fff;
+  padding: 6px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 18px;
+  user-select: none;
+  z-index: 2000; /* đảm bảo nổi trên cùng */
+}
+/* Ẩn mặc định, chỉ hiện khi sidebar đóng */
+.expand-btn {
+  display: none;
+}
+.app.collapsed ~ .expand-btn {
+  display: block;
+}
+
+.content {
+  width: 100%;
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 16px;
+   max-width: 900px;
+  margin: 0 auto;
+}
+
+iframe {
+  display: block;
+  width: 100%;
+  height: calc(100vh - 32px);
+  border: 0;
+  background: #fff;
+  border-radius: 14px;
+  box-shadow: 0 0 12px rgba(0, 0, 0, 0.35);
+  padding: 20px;
+}
+
+@media (max-width: 960px) {
+  :root {
+    --sidebar-w: 320px;
+  }
+}
